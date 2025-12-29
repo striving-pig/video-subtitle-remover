@@ -139,11 +139,11 @@ PIXEL_TOLERANCE_X = 20  # 允许检测框横向偏差的像素点数
 """
 STTN_SKIP_DETECTION = True
 # 参考帧步长
-STTN_NEIGHBOR_STRIDE = 5
+STTN_NEIGHBOR_STRIDE = 20
 # 参考帧长度（数量）
-STTN_REFERENCE_LENGTH = 10
+STTN_REFERENCE_LENGTH = 20
 # 设置STTN算法最大同时处理的帧数量
-STTN_MAX_LOAD_NUM = 50
+STTN_MAX_LOAD_NUM = 70
 if STTN_MAX_LOAD_NUM < STTN_REFERENCE_LENGTH * STTN_NEIGHBOR_STRIDE:
     STTN_MAX_LOAD_NUM = STTN_REFERENCE_LENGTH * STTN_NEIGHBOR_STRIDE
 # ×××××××××× InpaintMode.STTN算法设置 end ××××××××××
@@ -152,7 +152,7 @@ if STTN_MAX_LOAD_NUM < STTN_REFERENCE_LENGTH * STTN_NEIGHBOR_STRIDE:
 # 【根据自己的GPU显存大小设置】最大同时处理的图片数量，设置越大处理效果越好，但是要求显存越高
 # 1280x720p视频设置80需要25G显存，设置50需要19G显存
 # 720x480p视频设置80需要8G显存，设置50需要7G显存
-PROPAINTER_MAX_LOAD_NUM = 70
+PROPAINTER_MAX_LOAD_NUM = 2
 # ×××××××××× InpaintMode.PROPAINTER算法设置 end ××××××××××
 
 # ×××××××××× InpaintMode.LAMA算法设置 start ××××××××××

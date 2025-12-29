@@ -52,6 +52,19 @@ class SubtitleDetect:
         return TextDetector(args)
 
     def detect_subtitle(self, img):
+        """
+        检测字幕
+        :param img: 输入图像
+        :return: 检测到的文本框坐标和耗时
+        """
+        # 将图像从BGR转换为RGB
+        if len(img.shape) == 3 and img.shape[2] == 4:
+            img = cv2.cvtColor(img, cv2.COLOR_BGRA2BGR)
+        elif len(img.shape) == 3 and img.shape[2] == 3:
+            img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+        else:
+            img = cv2.cvtColor(img, cv2.COLOR_GRAY2RGB)
+        
         dt_boxes, elapse = self.text_detector(img)
         return dt_boxes, elapse
 
